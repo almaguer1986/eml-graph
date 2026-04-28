@@ -4,65 +4,30 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eml-graph"
-version = "0.1.0"
-description = "Equivalence-class graph over corpora of SymPy expressions."
+version = "0.2.0"
+description = "DEPRECATED — consolidated into eml-cost[graph]. See README."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "PROPRIETARY-PRE-RELEASE" }
 authors = [
     { name = "Monogate Research" },
 ]
-keywords = [
-    "symbolic-computation",
-    "graph",
-    "equivalence-class",
-    "pfaffian",
-    "sympy",
-]
+keywords = ["eml", "deprecated"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 7 - Inactive",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Mathematics",
-    "Topic :: Scientific/Engineering :: Visualization",
 ]
 dependencies = [
-    "sympy>=1.12",
-    "eml-cost>=0.2.0",
-    "eml-rewrite>=0.4.0",
-]
-
-[project.optional-dependencies]
-discover = [
-    "eml-discover>=0.1.0",
-]
-dev = [
-    "pytest>=7.0",
-    "mypy>=1.5",
-    "ruff>=0.1",
-    "eml-discover>=0.1.0",
+    "eml-cost[graph]>=0.15.0",
 ]
 
 [project.urls]
 Homepage = "https://monogate.org"
-Repository = "https://github.com/almaguer1986/eml-graph"
-Issues = "https://github.com/almaguer1986/eml-graph/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.setuptools.package-data]
-eml_graph = ["py.typed"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-v --strict-markers"
-
-[tool.mypy]
-python_version = "3.10"
-strict = true
-ignore_missing_imports = true

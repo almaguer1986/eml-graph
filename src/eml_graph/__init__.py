@@ -1,45 +1,42 @@
-"""eml-graph — equivalence-class graph over corpora of SymPy expressions.
+"""eml-graph — DEPRECATED.
 
-Software architects have call graphs; mathematicians have equivalence
-classes. ``eml-graph`` gives you both at once for a real corpus:
+This package has been consolidated into ``eml-cost`` as the
+:mod:`eml_cost.graph` subpackage. The standalone distribution
+will receive no further updates.
 
-  - **Nodes** are unique expressions (deduplicated by Python equality).
-  - **Clusters** group nodes by Pfaffian fingerprint axes — every
-    member of a cluster shares a cost class.
-  - **Edges** (optional, slow) connect cluster members that
-    :func:`eml_rewrite.path` can walk between under monotone-decreasing
-    cost.
+Migration:
 
-    >>> from eml_graph import build_graph, to_dot
-    >>> import sympy as sp
-    >>> x, y = sp.symbols("x y")
-    >>> g = build_graph([sp.sin(x), sp.sin(y), sp.exp(x), sp.cos(y)])
-    >>> g.num_nodes(), g.num_classes()
-    (4, 2)
-    >>> dot = to_dot(g)        # Graphviz DOT source as a string
+    pip uninstall eml-graph
+    pip install "eml-cost[graph]>=0.15.0"
 
-Output formats:
+    # then change your imports:
+    # OLD:  from eml_graph import X
+    # NEW:  from eml_cost.graph import X
 
-  - :func:`to_dot` — Graphviz DOT, no binary deps. Pipe to ``dot -Tsvg``
-    for an SVG, or paste into any DOT viewer.
+This shim re-exports the public API from ``eml_cost.graph`` so
+existing code keeps working while you migrate.
 """
 from __future__ import annotations
 
-from .build import (
-    EquivalenceClass,
-    EquivalenceGraph,
-    GraphNode,
-    build_graph,
+import warnings as _warnings
+
+_warnings.warn(
+    "eml-graph is deprecated. Use `pip install \"eml-cost[graph]\"` "
+    "instead. The functionality is now available at eml_cost.graph. "
+    "This package will receive no further updates.",
+    DeprecationWarning,
+    stacklevel=2,
 )
-from .render import to_dot
 
-__version__ = "0.1.0"
+from eml_cost import graph as _impl  # noqa: E402
 
-__all__ = [
-    "__version__",
-    "build_graph",
-    "to_dot",
-    "EquivalenceGraph",
-    "EquivalenceClass",
-    "GraphNode",
-]
+# Mirror the upstream public API so `from eml_graph import X` keeps
+# working. We deliberately avoid `from eml_cost.graph import *`
+# to keep `__all__` faithful to whatever the new home declares.
+__all__ = list(getattr(_impl, "__all__", []))
+for _name in __all__:
+    globals()[_name] = getattr(_impl, _name)
+del _name, _impl
+
+# Override any upstream __version__ — this shim has its own version line.
+__version__ = "0.2.0"
